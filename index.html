@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Prime Odontologia | Implantes, Ortodontia & Estética Dental Premium</title>
+  <meta name="description" content="Clínica odontológica premium especializada em implantes, ortodontia invisível (Invisalign) e lentes de contato de porcelana. Atendimento humanizado de alta performance.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0F3D63',
+              secondary: '#3F8EFC',
+              light: '#F7F8FA',
+              dark: '#3D4654',
+              gold: '#C7A96B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom Styles */
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .slider-handle {
+      box-shadow: 0 0 0 6px rgba(199, 169, 107, 0.2), 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-dark antialiased font-sans">
+
+  <!-- Header / Navigation -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#inicio" class="flex items-center space-x-2 group">
+          <div class="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center transition-all group-hover:bg-brand-secondary">
+            <i data-lucide="sparkles" class="w-5 h-5 text-brand-gold animate-pulse"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg leading-none tracking-tight text-brand-primary">PRIME</span>
+            <span class="font-sans text-[10px] tracking-[0.2em] font-semibold text-brand-gold uppercase leading-none mt-1">ODONTOLOGIA</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#inicio" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Início</a>
+          <a href="#sobre" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Sobre</a>
+          <a href="#especialidades" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Especialidades</a>
+          <a href="#equipe" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Equipe</a>
+          <a href="#depoimentos" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Depoimentos</a>
+          <a href="#contato" class="text-sm font-medium text-brand-dark hover:text-brand-secondary transition-colors">Contato</a>
+        </nav>
+
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="tel:+5511999998888" class="flex items-center text-sm font-semibold text-brand-primary hover:text-brand-secondary transition-colors">
+            <i data-lucide="phone-call" class="w-4 h-4 mr-2 text-brand-gold"></i>
+            (11) 99999-8888
+          </a>
+          <a href="#contato" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-brand-primary hover:bg-brand-secondary text-white font-semibold text-xs uppercase tracking-wider transition-all duration-300 shadow-md">
+            <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+            Agendar Consulta
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle" class="p-2 rounded-lg text-brand-primary md:hidden focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col p-6">
+    <div class="flex items-center justify-between mb-8">
+      <span class="font-display font-bold text-lg text-brand-primary">PRIME ODONTO</span>
+      <button id="mobile-drawer-close" class="p-1 rounded-lg text-brand-primary">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col space-y-4">
+      <a href="#inicio" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Início</a>
+      <a href="#sobre" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Sobre</a>
+      <a href="#especialidades" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Especialidades</a>
+      <a href="#equipe" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Equipe</a>
+      <a href="#depoimentos" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Depoimentos</a>
+      <a href="#contato" class="mobile-nav-link font-medium text-brand-dark hover:text-brand-secondary py-2 border-b border-gray-100">Contato</a>
+      
+      <div class="pt-6 space-y-4">
+        <a href="tel:+5511999998888" class="flex items-center font-semibold text-brand-primary text-sm">
+          <i data-lucide="phone-call" class="w-4 h-4 mr-2 text-brand-gold"></i>
+          (11) 99999-8888
+        </a>
+        <a href="#contato" class="mobile-nav-link w-full inline-flex items-center justify-center py-3 rounded-full bg-brand-primary text-white font-semibold text-sm">
+          <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+          Agendar Consulta
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden"></div>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-brand-light/40 via-white to-white">
+    <div class="absolute inset-0 -z-20 h-[600px] bg-[linear-gradient(to_right,rgba(15,61,99,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,61,99,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <div class="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-30 pointer-events-none">
+      <div class="absolute top-10 right-10 w-96 h-96 rounded-full bg-brand-secondary/10 blur-3xl"></div>
+      <div class="absolute bottom-20 right-40 w-80 h-80 rounded-full bg-brand-gold/10 blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Text Block -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-brand-primary/5 border border-brand-primary/10">
+            <i data-lucide="sparkles" class="w-4 h-4 text-brand-gold"></i>
+            <span class="text-xs font-semibold text-brand-primary uppercase tracking-wider">Odontologia Digital de Alta Performance</span>
+          </div>
+
+          <div class="space-y-4">
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-primary leading-[1.1] tracking-tight">
+              Seu sorriso mais <br>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-gold">radiante, confiante</span> <br>
+              e saudável.
+            </h1>
+            <p class="text-brand-dark text-base sm:text-lg leading-relaxed max-w-2xl">
+              Unimos a sofisticação da odontologia moderna, tecnologia digital de ponta e o carinho de uma equipe de especialistas para proporcionar uma experiência de atendimento indolor, exclusiva e transformadora.
+            </p>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="https://wa.me/5511999998888?text=Olá! Gostaria de agendar uma consulta." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg">
+              <i data-lucide="message-square" class="w-5 h-5 mr-2"></i>
+              Agendar pelo WhatsApp
+            </a>
+            <a href="#contato" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-brand-primary hover:bg-brand-secondary text-white font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg">
+              Solicitar Avaliação
+              <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+            </a>
+          </div>
+
+          <!-- Indicators -->
+          <div class="grid grid-cols-2 gap-4 pt-6 border-t border-gray-100 text-xs text-brand-dark">
+            <div class="flex items-start space-x-2">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-semibold text-brand-primary">Atendimento Humanizado</h4>
+                <p class="text-[11px] text-gray-500">Foco total no seu bem-estar</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-gold shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-semibold text-brand-primary">Equipamentos Digitais</h4>
+                <p class="text-[11px] text-gray-500">Diagnósticos rápidos e precisos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-[480px] lg:max-w-none">
+            <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-brand-gold/30 via-transparent to-brand-secondary/30 blur-[2px] -z-10"></div>
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white border border-gray-100">
+              <img src="src/assets/images/hero_dentist_1783728870761.jpg" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80'" alt="Dentista Prime" class="w-full object-cover aspect-[16/11]">
+            </div>
+            
+            <!-- Badges -->
+            <div class="absolute -top-5 -left-5 bg-white rounded-xl shadow-xl p-3.5 flex items-center space-x-3 border border-gray-100">
+              <div class="w-9 h-9 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 font-bold text-sm">G</div>
+              <div>
+                <p class="text-[10px] text-gray-400 font-medium">Avaliações Google</p>
+                <p class="font-display font-bold text-sm text-brand-primary leading-none">★ 4.9 <span class="text-gray-400 font-normal text-xs">(1200+)</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust metrics -->
+  <section class="relative z-10 -mt-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="bg-brand-primary rounded-2xl shadow-xl border border-white/10 p-8 text-white">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
+          <div class="flex items-start space-x-4 pt-6 sm:pt-0 first:pt-0 lg:pl-6 first:pl-0">
+            <div class="p-3 rounded-xl bg-white/5 text-brand-gold"><i data-lucide="users" class="w-6 h-6"></i></div>
+            <div>
+              <span class="block font-display font-bold text-2xl text-brand-light">+5.000</span>
+              <span class="block text-xs text-brand-gold uppercase tracking-wider font-semibold">Pacientes Sorrindo</span>
+            </div>
+          </div>
+          <div class="flex items-start space-x-4 pt-6 sm:pt-0 lg:pl-6">
+            <div class="p-3 rounded-xl bg-white/5 text-brand-gold"><i data-lucide="calendar" class="w-6 h-6"></i></div>
+            <div>
+              <span class="block font-display font-bold text-2xl text-brand-light">15 Anos</span>
+              <span class="block text-xs text-brand-gold uppercase tracking-wider font-semibold">De Experiência</span>
+            </div>
+          </div>
+          <div class="flex items-start space-x-4 pt-6 sm:pt-0 lg:pl-6">
+            <div class="p-3 rounded-xl bg-white/5 text-brand-gold"><i data-lucide="heart" class="w-6 h-6"></i></div>
+            <div>
+              <span class="block font-display font-bold text-2xl text-brand-light">98%</span>
+              <span class="block text-xs text-brand-gold uppercase tracking-wider font-semibold">De Satisfação</span>
+            </div>
+          </div>
+          <div class="flex items-start space-x-4 pt-6 sm:pt-0 lg:pl-6">
+            <div class="p-3 rounded-xl bg-white/5 text-brand-gold"><i data-lucide="star" class="w-6 h-6"></i></div>
+            <div>
+              <span class="block font-display font-bold text-2xl text-brand-light">4.9 / 5.0</span>
+              <span class="block text-xs text-brand-gold uppercase tracking-wider font-semibold">Nota Google</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre" class="py-20 md:py-28 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Quem Somos</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Excelência em cada detalhe, paixão por transformar vidas.</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Reception image -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative">
+            <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-brand-gold rounded-tl-xl"></div>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-brand-gold rounded-br-xl"></div>
+            <div class="rounded-2xl overflow-hidden shadow-2xl bg-brand-light">
+              <img src="src/assets/images/clinic_reception_1783728882750.jpg" onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80'" alt="Recepção" class="w-full h-auto object-cover aspect-[4/3]">
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Block / Tabs -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="space-y-4">
+            <h3 class="font-display font-semibold text-xl text-brand-primary">A Prime Odontologia nasceu com o propósito de redefinir o conceito de atendimento odontológico.</h3>
+            <p class="text-sm text-brand-dark leading-relaxed">
+              Fundada há mais de 15 anos, nossa clínica consolidou-se como referência em reabilitação oral e odontologia estética. Acreditamos que a ida ao dentista deve ser agradável, segura e livre de estresse. Investimos nas tecnologias mais avançadas do mercado global para garantir procedimentos indolores, rápidos e estéticos.
+            </p>
+          </div>
+
+          <!-- Tabs buttons -->
+          <div class="border-b border-gray-100 flex space-x-6">
+            <button id="tab-valores-btn" class="pb-3 font-display font-semibold text-sm text-brand-primary border-b-2 border-brand-gold focus:outline-none">Missão, Visão e Valores</button>
+            <button id="tab-pilares-btn" class="pb-3 font-display font-semibold text-sm text-gray-400 hover:text-brand-primary border-b-2 border-transparent focus:outline-none">Pilares Operacionais</button>
+          </div>
+
+          <!-- Tabs Contents -->
+          <div id="tab-valores-content" class="space-y-4 transition-all duration-300">
+            <div class="flex space-x-4 p-4 rounded-xl bg-brand-light/50">
+              <div class="p-2 h-10 w-10 rounded-lg bg-brand-gold/10 text-brand-gold flex items-center justify-center shrink-0"><i data-lucide="target" class="w-5 h-5"></i></div>
+              <div>
+                <h4 class="font-display font-semibold text-sm text-brand-primary">Missão</h4>
+                <p class="text-xs text-brand-dark mt-1">Oferecer tratamentos odontológicos excepcionais, aliando tecnologia digital de ponta a um atendimento profundamente humanizado.</p>
+              </div>
+            </div>
+            <div class="flex space-x-4 p-4 rounded-xl bg-brand-light/50">
+              <div class="p-2 h-10 w-10 rounded-lg bg-brand-gold/10 text-brand-gold flex items-center justify-center shrink-0"><i data-lucide="eye" class="w-5 h-5"></i></div>
+              <div>
+                <h4 class="font-display font-semibold text-sm text-brand-primary">Visão</h4>
+                <p class="text-xs text-brand-dark mt-1">Ser reconhecida como a principal referência nacional em odontologia estética e reabilitação de alta performance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-pilares-content" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 transition-all duration-300">
+            <div class="p-4 rounded-xl border border-gray-100 bg-brand-light/20">
+              <div class="p-2 h-9 w-9 rounded-lg bg-brand-primary/5 text-brand-gold flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-semibold text-sm text-brand-primary">Alta Tecnologia</h4>
+              <p class="text-[11px] text-brand-dark mt-1">Fluxo 100% digital com escaneamento 3D e cirurgias guiadas sem dor.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-gray-100 bg-brand-light/20">
+              <div class="p-2 h-9 w-9 rounded-lg bg-brand-primary/5 text-brand-gold flex items-center justify-center mb-3"><i data-lucide="award" class="w-5 h-5"></i></div>
+              <h4 class="font-display font-semibold text-sm text-brand-primary">Equipe de Mestres</h4>
+              <p class="text-[11px] text-brand-dark mt-1">Doutores e especialistas graduados pelas melhores universidades (USP, UNICAMP).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialties Section -->
+  <section id="especialidades" class="py-20 md:py-28 bg-brand-light/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Nossos Serviços</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Especialidades com foco em precisão estética e conforto.</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Grid list of specialties -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-primary/5 text-brand-primary flex items-center justify-center mb-6">
+              <i data-lucide="shield" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-primary mb-3">Implantes Dentários</h3>
+            <p class="text-xs text-brand-dark leading-relaxed line-clamp-3">Recupere a mastigação, a segurança e a estética do seu sorriso com pinos de titânio de última geração e coroas personalizadas.</p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-gray-50 flex items-center justify-between">
+            <button onclick="openSpecialtyModal('implantes')" class="text-xs font-bold text-brand-primary hover:text-brand-gold transition-colors">Saiba Mais &rarr;</button>
+            <a href="#contato" class="text-[10px] uppercase font-bold tracking-wider text-brand-dark hover:text-brand-secondary">Agendar</a>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-primary/5 text-brand-primary flex items-center justify-center mb-6">
+              <i data-lucide="compass" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-primary mb-3">Ortodontia Avançada</h3>
+            <p class="text-xs text-brand-dark leading-relaxed line-clamp-3">Sorrisos alinhados de forma rápida, discreta e confortável com aparelhos estéticos e alinhadores invisíveis (Invisalign®).</p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-gray-50 flex items-center justify-between">
+            <button onclick="openSpecialtyModal('ortodontia')" class="text-xs font-bold text-brand-primary hover:text-brand-gold transition-colors">Saiba Mais &rarr;</button>
+            <a href="#contato" class="text-[10px] uppercase font-bold tracking-wider text-brand-dark hover:text-brand-secondary">Agendar</a>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-primary/5 text-brand-primary flex items-center justify-center mb-6">
+              <i data-lucide="sparkles" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-primary mb-3">Clareamento Premium</h3>
+            <p class="text-xs text-brand-dark leading-relaxed line-clamp-3">Sorriso intensamente branco e radiante através de técnicas combinadas (laser em consultório e moldeiras para casa).</p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-gray-50 flex items-center justify-between">
+            <button onclick="openSpecialtyModal('clareamento')" class="text-xs font-bold text-brand-primary hover:text-brand-gold transition-colors">Saiba Mais &rarr;</button>
+            <a href="#contato" class="text-[10px] uppercase font-bold tracking-wider text-brand-dark hover:text-brand-secondary">Agendar</a>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-primary/5 text-brand-primary flex items-center justify-center mb-6">
+              <i data-lucide="crown" class="w-6 h-6 text-brand-primary"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-brand-primary mb-3">Lentes de Contato</h3>
+            <p class="text-xs text-brand-dark leading-relaxed line-clamp-3">Transforme o formato, o tamanho e a cor dos seus dentes com películas de porcelana ultrafinas feitas sob medida para seu rosto.</p>
+          </div>
+          <div class="pt-6 mt-4 border-t border-gray-50 flex items-center justify-between">
+            <button onclick="openSpecialtyModal('lentes')" class="text-xs font-bold text-brand-primary hover:text-brand-gold transition-colors">Saiba Mais &rarr;</button>
+            <a href="#contato" class="text-[10px] uppercase font-bold tracking-wider text-brand-dark hover:text-brand-secondary">Agendar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After comparison widget -->
+  <section class="py-20 bg-brand-light/20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Galeria de Transformações</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Antes e Depois Interativo</h2>
+        <p class="text-sm text-brand-dark">Arraste a barra central para visualizar o resultado real e imediato do clareamento estético.</p>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Slider Container -->
+      <div class="max-w-xl mx-auto">
+        <div id="before-after-container" class="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/40 cursor-ew-resize select-none bg-brand-primary">
+          
+          <!-- After Image -->
+          <div class="absolute inset-0">
+            <img src="src/assets/images/healthy_smile_1783728908351.jpg" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80'" alt="Depois" class="w-full h-full object-cover pointer-events-none filter brightness-105 contrast-105">
+            <span class="absolute bottom-4 right-4 bg-emerald-500/90 backdrop-blur-md text-white font-sans text-[10px] font-semibold uppercase px-3 py-1.5 rounded-full">Depois (Prime)</span>
+          </div>
+
+          <!-- Before Image -->
+          <div id="before-image-wrap" class="absolute inset-0 border-r border-brand-gold/50" style="width: 50%;">
+            <div class="absolute inset-0 w-[576px] h-full">
+              <img src="src/assets/images/healthy_smile_1783728908351.jpg" onerror="this.src='https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80'" alt="Antes" class="w-full h-full object-cover pointer-events-none filter sepia-[0.4] brightness-90 saturate-75">
+            </div>
+            <span class="absolute bottom-4 left-4 bg-brand-dark/95 backdrop-blur-md text-white font-sans text-[10px] font-semibold uppercase px-3 py-1.5 rounded-full">Antes (Manchado)</span>
+          </div>
+
+          <!-- Slider bar -->
+          <div id="slider-bar" class="absolute top-0 bottom-0 w-1 bg-brand-gold flex items-center justify-center pointer-events-none" style="left: 50%;">
+            <div class="w-10 h-10 rounded-full bg-white border border-brand-gold shadow-lg flex items-center justify-center text-brand-primary slider-handle pointer-events-auto">
+              <i data-lucide="grip-vertical" class="w-4 h-4 text-brand-gold"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="equipe" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Corpo Clínico</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Especialistas de elite dedicados ao seu bem-estar.</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Team Layout: Photo + Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-16">
+        <div class="lg:col-span-6 relative">
+          <div class="relative">
+            <div class="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-brand-gold/30 to-brand-primary/10 blur-[1px] -z-10"></div>
+            <div class="rounded-2xl overflow-hidden shadow-2xl bg-brand-light">
+              <img src="src/assets/images/clinic_team_1783728895915.jpg" onerror="this.src='https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80'" alt="Equipe" class="w-full h-auto object-cover aspect-[4/3]">
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <h3 class="font-display font-bold text-2xl text-brand-primary">Formação acadêmica robusta que faz diferença no seu sorriso.</h3>
+          <p class="text-sm text-brand-dark leading-relaxed">
+            Nossos profissionais possuem sólida vivência acadêmica e clínica. Planejamos seu tratamento de forma integrada reunindo a experiência de especialistas de diferentes áreas: implantes, próteses e alinhadores invisíveis.
+          </p>
+          <div class="flex items-center space-x-6 pt-2 text-xs font-semibold text-brand-primary uppercase">
+            <div class="flex items-center space-x-1"><i data-lucide="award" class="w-5 h-5 text-brand-gold"></i><span>Mestres USP/UNICAMP</span></div>
+            <div class="flex items-center space-x-1"><i data-lucide="shield-check" class="w-5 h-5 text-brand-gold"></i><span>Biossegurança Rigorosa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="depoimentos" class="py-20 bg-brand-light/30 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Depoimentos</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">O que dizem nossos pacientes.</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Carousel -->
+      <div class="relative max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-gray-100 relative overflow-hidden min-h-[280px]">
+          <div class="absolute top-8 right-8 text-brand-light opacity-30"><i data-lucide="quote" class="w-20 h-20"></i></div>
+          
+          <div id="testimonial-card" class="space-y-6 relative z-10 transition-opacity duration-300">
+            <div class="flex items-center space-x-1 text-brand-gold">
+              <i data-lucide="star" class="w-5 h-5 fill-brand-gold text-brand-gold"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-brand-gold text-brand-gold"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-brand-gold text-brand-gold"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-brand-gold text-brand-gold"></i>
+              <i data-lucide="star" class="w-5 h-5 fill-brand-gold text-brand-gold"></i>
+            </div>
+            <p id="testimonial-text" class="font-sans text-brand-primary font-medium text-sm sm:text-base md:text-lg leading-relaxed italic">
+              "Fiz o implante dentário completo na clínica e foi fantástico. Sem dor, com total carinho de toda a equipe e tecnologia 3D que agilizou demais."
+            </p>
+            <div class="flex items-center space-x-4 pt-4 border-t border-gray-50">
+              <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-brand-gold/20">
+                <img id="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <h4 id="testimonial-name" class="font-display font-bold text-sm sm:text-base text-brand-primary">Cláudio S. de Andrade</h4>
+                <span id="testimonial-role" class="text-xs text-brand-gold uppercase tracking-wider font-semibold">Empresário</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="absolute right-4 bottom-4 flex space-x-3 z-20">
+            <button onclick="prevTestimonial()" class="p-2.5 rounded-full border border-gray-200 hover:border-brand-primary bg-white text-brand-dark"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <button onclick="nextTestimonial()" class="p-2.5 rounded-full border border-gray-200 hover:border-brand-primary bg-white text-brand-dark"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="py-20 bg-brand-light/20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Dúvidas Frequentes</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Perguntas Comuns</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+          <button onclick="toggleFaq('faq1')" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-semibold text-brand-primary text-sm sm:text-base">Como funciona a primeira consulta de avaliação?</span>
+            <i id="faq-icon-faq1" data-lucide="chevron-down" class="w-5 h-5 text-brand-gold transition-transform duration-300"></i>
+          </button>
+          <div id="faq-ans-faq1" class="hidden border-t border-gray-50 p-6 bg-brand-light/20 text-xs sm:text-sm text-brand-dark leading-relaxed">
+            Nossa primeira consulta é minuciosa. Realizamos exame clínico completo, radiografia digital se necessário e elaboramos um plano de tratamento 3D personalizado detalhado e transparente.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+          <button onclick="toggleFaq('faq2')" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none">
+            <span class="font-display font-semibold text-brand-primary text-sm sm:text-base">A clínica aceita convênios odontológicos?</span>
+            <i id="faq-icon-faq2" data-lucide="chevron-down" class="w-5 h-5 text-brand-gold transition-transform duration-300"></i>
+          </button>
+          <div id="faq-ans-faq2" class="hidden border-t border-gray-50 p-6 bg-brand-light/20 text-xs sm:text-sm text-brand-dark leading-relaxed">
+            Atendemos de forma particular e damos suporte completo para reembolso de diversos planos de saúde e convênios (Amil, Bradesco, Porto Seguro, SulAmérica). Fornecemos notas fiscais e laudos detalhados.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contato" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider block">Agendamento</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-primary tracking-tight">Inicie a transformação do seu sorriso hoje mesmo.</h2>
+        <div class="w-16 h-1 bg-brand-gold mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Contact channels -->
+        <div class="lg:col-span-5 space-y-6">
+          <h3 class="font-display font-bold text-xl text-brand-primary">Canais de Atendimento</h3>
+          <p class="text-xs sm:text-sm text-brand-dark leading-relaxed">Fale diretamente com nossa central de atendimento personalizado.</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-start space-x-4 p-4 rounded-xl border border-gray-50">
+              <div class="p-2.5 rounded-lg bg-brand-primary/5 text-brand-gold shrink-0"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+              <div>
+                <span class="block font-display font-bold text-xs text-brand-primary uppercase">WhatsApp Concierge</span>
+                <span class="text-xs sm:text-sm text-brand-dark font-semibold">(11) 99999-8888</span>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4 p-4 rounded-xl border border-gray-50">
+              <div class="p-2.5 rounded-lg bg-brand-primary/5 text-brand-gold shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></div>
+              <div>
+                <span class="block font-display font-bold text-xs text-brand-primary uppercase">Horário</span>
+                <span class="text-xs sm:text-sm text-brand-dark font-semibold">Segunda a Sexta: 08h às 20h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="lg:col-span-7 bg-brand-light/30 rounded-3xl p-8 border border-brand-light/70 shadow-sm">
+          <form id="lead-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+            <div class="space-y-1.5">
+              <label class="block font-display font-semibold text-xs text-brand-primary uppercase">Nome Completo</label>
+              <input type="text" id="form-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-secondary/30">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-1.5">
+                <label class="block font-display font-semibold text-xs text-brand-primary uppercase">Celular / WhatsApp</label>
+                <input type="tel" id="form-phone" required placeholder="(11) 99999-8888" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-secondary/30">
+              </div>
+              <div class="space-y-1.5">
+                <label class="block font-display font-semibold text-xs text-brand-primary uppercase">E-mail</label>
+                <input type="email" id="form-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-secondary/30">
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block font-display font-semibold text-xs text-brand-primary uppercase">Especialidade de Interesse</label>
+              <select id="form-specialty" required class="w-full px-4 py-3 rounded-xl border border-gray-200 text-xs sm:text-sm text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-secondary/30">
+                <option value="">Selecione...</option>
+                <option value="implantes">Implantes Dentários</option>
+                <option value="ortodontia">Ortodontia Avançada</option>
+                <option value="clareamento">Clareamento Premium</option>
+                <option value="lentes">Lentes de Contato</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-md">Agendar Consulta</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="bg-brand-primary text-white pt-16 pb-8 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/5">
+        <div class="md:col-span-4 space-y-5">
+          <div class="flex items-center space-x-2">
+            <span class="font-display font-bold text-base tracking-tight text-brand-gold">PRIME ODONTOLOGIA</span>
+          </div>
+          <p class="text-xs text-gray-300 leading-relaxed">Referência nacional em reabilitação oral e tratamentos estéticos premium.</p>
+        </div>
+        <div class="md:col-span-4 space-y-4 text-xs text-gray-300">
+          <h4 class="font-display font-bold text-xs uppercase text-brand-gold">Contato</h4>
+          <p>Av. Brigadeiro Faria Lima, 2200, 14º Andar, Pinheiros, São Paulo - SP</p>
+        </div>
+      </div>
+      <div class="pt-8 text-center text-xs text-gray-400">
+        © <span id="current-year"></span> Prime Odontologia. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Specialty Modal -->
+  <div id="specialty-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSpecialtyModal()"></div>
+    <div class="relative bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden z-10 transition-all duration-300">
+      <div class="p-6 sm:p-8 bg-brand-primary text-white flex justify-between items-start">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-brand-gold">Tratamento Prime</span>
+          <h3 id="modal-title" class="font-display font-bold text-2xl">Título</h3>
+        </div>
+        <button onclick="closeSpecialtyModal()" class="text-white hover:text-brand-gold"><i data-lucide="x" class="w-6 h-6"></i></button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <p id="modal-desc" class="text-xs sm:text-sm text-brand-dark leading-relaxed">Descrição</p>
+        <div class="pt-4 border-t border-gray-100">
+          <h4 class="font-display font-semibold text-xs text-brand-primary uppercase mb-2">Principais Benefícios</h4>
+          <ul id="modal-benefits" class="space-y-1 text-xs text-brand-dark"></ul>
+        </div>
+      </div>
+      <div class="px-6 py-5 sm:px-8 bg-brand-light flex items-center justify-end border-t border-gray-100">
+        <a href="#contato" onclick="closeSpecialtyModal()" class="px-5 py-2.5 rounded-full bg-brand-primary text-white text-xs font-bold shadow-sm">Agendar Avaliação</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSuccessModal()"></div>
+    <div class="relative bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 text-center space-y-6 z-10">
+      <div class="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto"><i data-lucide="check-circle" class="w-8 h-8"></i></div>
+      <div class="space-y-2">
+        <h3 class="font-display font-bold text-xl text-brand-primary">Agendamento Recebido!</h3>
+        <p class="text-xs sm:text-sm text-brand-dark">Entraremos em contato via WhatsApp em até 15 minutos para agendar o melhor horário para você.</p>
+      </div>
+      <button onclick="closeSuccessModal()" class="w-full py-3 rounded-full bg-brand-primary text-white text-xs font-bold">Concluir</button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp widget -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <a href="https://wa.me/5511999998888" target="_blank" rel="noopener noreferrer" class="relative w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all">
+      <div class="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-35 -z-10"></div>
+      <i data-lucide="message-square" class="w-7 h-7"></i>
+    </a>
+  </div>
+
+  <!-- Interaction Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set Footer Current Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Sticky Header Scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('main-header');
+      if (window.scrollY > 20) {
+        header.classList.add('glass-effect', 'shadow-md', 'py-3');
+        header.classList.remove('py-5');
+      } else {
+        header.classList.remove('glass-effect', 'shadow-md', 'py-3');
+        header.classList.add('py-5');
+      }
+    });
+
+    // Mobile Drawer navigation
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openDrawer() {
+      mobileDrawer.classList.remove('translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      mobileDrawer.classList.add('translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+
+    mobileMenuToggle.addEventListener('click', openDrawer);
+    mobileDrawerClose.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+    // About Tabs switching logic
+    const tabValoresBtn = document.getElementById('tab-valores-btn');
+    const tabPilaresBtn = document.getElementById('tab-pilares-btn');
+    const tabValoresContent = document.getElementById('tab-valores-content');
+    const tabPilaresContent = document.getElementById('tab-pilares-content');
+
+    tabValoresBtn.addEventListener('click', () => {
+      tabValoresBtn.classList.add('text-brand-primary', 'border-brand-gold');
+      tabValoresBtn.classList.remove('text-gray-400', 'border-transparent');
+      tabPilaresBtn.classList.remove('text-brand-primary', 'border-brand-gold');
+      tabPilaresBtn.classList.add('text-gray-400', 'border-transparent');
+
+      tabValoresContent.classList.remove('hidden');
+      tabPilaresContent.classList.add('hidden');
+    });
+
+    tabPilaresBtn.addEventListener('click', () => {
+      tabPilaresBtn.classList.add('text-brand-primary', 'border-brand-gold');
+      tabPilaresBtn.classList.remove('text-gray-400', 'border-transparent');
+      tabValoresBtn.classList.remove('text-brand-primary', 'border-brand-gold');
+      tabValoresBtn.classList.add('text-gray-400', 'border-transparent');
+
+      tabPilaresContent.classList.remove('hidden');
+      tabValoresContent.classList.add('hidden');
+    });
+
+    // Before After comparison slider logic
+    const beforeAfterContainer = document.getElementById('before-after-container');
+    const beforeImageWrap = document.getElementById('before-image-wrap');
+    const sliderBar = document.getElementById('slider-bar');
+    let isDraggingSlider = false;
+
+    function moveSlider(clientX) {
+      const rect = beforeAfterContainer.getBoundingClientRect();
+      const x = clientX - rect.left;
+      let position = (x / rect.width) * 100;
+      position = Math.max(0, Math.min(100, position));
+
+      beforeImageWrap.style.width = `${position}%`;
+      sliderBar.style.left = `${position}%`;
+    }
+
+    beforeAfterContainer.addEventListener('mousedown', () => isDraggingSlider = true);
+    window.addEventListener('mouseup', () => isDraggingSlider = false);
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingSlider) return;
+      moveSlider(e.clientX);
+    });
+
+    beforeAfterContainer.addEventListener('touchstart', () => isDraggingSlider = true);
+    window.addEventListener('touchend', () => isDraggingSlider = false);
+    window.addEventListener('touchmove', (e) => {
+      if (!isDraggingSlider) return;
+      moveSlider(e.touches[0].clientX);
+    });
+
+    // Testimonials Carousel data and navigation
+    const testimonials = [
+      {
+        name: "Cláudio S. de Andrade",
+        role: "Diretor Comercial",
+        content: "Fiz um tratamento completo de implante com o Dr. Henrique. Estava muito inseguro por experiências ruins do passado, mas o planejamento digital e o atendimento humanizado me deixaram extremamente calmo.",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80"
+      },
+      {
+        name: "Carolina Montenegro",
+        role: "Arquiteta de Interiores",
+        content: "Minhas lentes de contato de porcelana mudaram minha vida! O cuidado da Dra. Beatriz na análise das linhas do meu rosto foi sensacional. Eu tinha dentes desgastados e em menos de duas semanas tive uma transformação absoluta.",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80"
+      },
+      {
+        name: "Ricardo Mendes",
+        role: "Desenvolvedor de Software",
+        content: "Usei o Invisalign com a Dra. Mariana e foi a melhor escolha que fiz. Como faço muitas chamadas de vídeo e reuniões com clientes, não queria usar aparelhos convencionais. Ninguém percebia os alinhadores.",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80"
+      }
+    ];
+
+    let activeTestimonialIndex = 0;
+    const testimonialCard = document.getElementById('testimonial-card');
+    const testimonialText = document.getElementById('testimonial-text');
+    const testimonialAvatar = document.getElementById('testimonial-avatar');
+    const testimonialName = document.getElementById('testimonial-name');
+    const testimonialRole = document.getElementById('testimonial-role');
+
+    function updateTestimonial() {
+      testimonialCard.style.opacity = 0;
+      setTimeout(() => {
+        const item = testimonials[activeTestimonialIndex];
+        testimonialText.textContent = `"${item.content}"`;
+        testimonialAvatar.src = item.avatar;
+        testimonialName.textContent = item.name;
+        testimonialRole.textContent = item.role;
+        testimonialCard.style.opacity = 1;
+      }, 200);
+    }
+
+    function prevTestimonial() {
+      activeTestimonialIndex = (activeTestimonialIndex === 0) ? testimonials.length - 1 : activeTestimonialIndex - 1;
+      updateTestimonial();
+    }
+
+    function nextTestimonial() {
+      activeTestimonialIndex = (activeTestimonialIndex === testimonials.length - 1) ? 0 : activeTestimonialIndex + 1;
+      updateTestimonial();
+    }
+
+    // Auto rotate testimonials
+    setInterval(nextTestimonial, 8000);
+
+    // FAQ Toggles logic
+    function toggleFaq(id) {
+      const answer = document.getElementById(`faq-ans-${id}`);
+      const icon = document.getElementById(`faq-icon-${id}`);
+      if (answer.classList.contains('hidden')) {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        answer.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    // Specialties modal data map
+    const specialtyData = {
+      implantes: {
+        title: "Implantes Dentários",
+        desc: "O implante dentário é a solução mais segura e duradoura para a perda de dentes. Utilizando tecnologia de planejamento digital guiado, o procedimento é rápido, minimamente invasivo e com altíssimo índice de sucesso.",
+        benefits: ["Mastigação idêntica aos dentes naturais", "Prevenção da reabsorção óssea", "Estética perfeita que devolve autoconfiança"]
+      },
+      ortodontia: {
+        title: "Ortodontia Avançada",
+        desc: "Tratamentos modernos com foco em alinhar de forma rápida, discreta e confortável. Somos credenciados Invisalign® - o sistema de placas transparentes confortáveis e removíveis mais avançado do mundo.",
+        benefits: ["Alinhadores transparentes invisíveis", "Higienização simples e alimentação livre", "Previsibilidade total com planejamento digital 3D"]
+      },
+      clareamento: {
+        title: "Clareamento Premium",
+        desc: "Nosso protocolo exclusivo associa a rapidez e potência do laser em consultório à estabilidade duradoura das moldeiras personalizadas para uso em casa, com fórmulas que anulam a sensibilidade.",
+        benefits: ["Dentes até 8 tons mais brancos com segurança", "Efeito super natural e brilhante", "Gel dessensibilizante que evita dor"]
+      },
+      lentes: {
+        title: "Lentes de Contato Dentais",
+        desc: "Lentes de contato são películas ultrafinas de porcelana coladas na frente dos dentes. Excelente opção para corrigir dentes levemente tortos, fraturas ou espaçamentos de forma definitiva.",
+        benefits: ["Resistência permanente a manchas de café e vinho", "Mínimo ou nulo desgaste do esmalte natural", "Design harmônico planejado sob as linhas do seu rosto"]
+      }
+    };
+
+    const specialtyModal = document.getElementById('specialty-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalBenefits = document.getElementById('modal-benefits');
+
+    function openSpecialtyModal(id) {
+      const data = specialtyData[id];
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.desc;
+      
+      modalBenefits.innerHTML = '';
+      data.benefits.forEach(benefit => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center space-x-2 mt-2';
+        li.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-brand-gold"></i><span>${benefit}</span>`;
+        modalBenefits.appendChild(li);
+      });
+      
+      specialtyModal.classList.remove('hidden');
+      lucide.createIcons(); // trigger icons render inside modal
+    }
+
+    function closeSpecialtyModal() {
+      specialtyModal.classList.add('hidden');
+    }
+
+    // Lead Form submission simulation
+    const successModal = document.getElementById('success-modal');
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      successModal.classList.remove('hidden');
+    }
+
+    function closeSuccessModal() {
+      successModal.classList.add('hidden');
+      document.getElementById('lead-form').reset();
+    }
+  </script>
+</body>
+</html>
